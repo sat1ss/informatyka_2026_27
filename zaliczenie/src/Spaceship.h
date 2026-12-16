@@ -13,6 +13,19 @@ class Spaceship {
     float engineThrust = 0;
     float throttleLoad = 0;
 
+    void updateEngine(float dt) {
+        const float maxAcceleration = 4;
+        const float fuelConsumption = 100.f / 30;
+
+        if (fuel > 0) {
+            engineThrust = maxAcceleration * throttleLoad;
+            fuel -= throttleLoad * dt * fuelConsumption;
+            if (fuel < 0) { fuel = 0;}
+        } else {
+            engineThrust = 0;
+        }
+    }
+
     public:
         Spaceship(float sX = 30, float sY = 2.5, float sVx = 0, float sVy = 0, float sFuel = 100) :
         x(sX), y(sY), vx(sVx), vy(sVy), fuel(sFuel){
@@ -37,18 +50,6 @@ class Spaceship {
             shape.setPosition({x * PIXELS_PER_METER, y * PIXELS_PER_METER});
         }
 
-        void updateEngine(float dt) {
-            const float maxAcceleration = 4;
-            const float fuelConsumption = 100.f / 30;
-
-            if (fuel > 0) {
-                engineThrust = maxAcceleration * throttleLoad;
-                fuel -= throttleLoad * dt * fuelConsumption;
-            } else {
-                engineThrust = 0;
-                fuel = 0;
-            }
-        }
 
         void setThrottle(float tP) {
             if (tP > 1) {

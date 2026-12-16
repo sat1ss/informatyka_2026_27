@@ -18,4 +18,4 @@ add_executable(sfml-app
     src/main.cpp
 )
 target_link_libraries(sfml-app PRIVATE SFML::Graphics)
-target_compile_definitions(sfml-app PRIVATE FONT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/DejaVuSans.ttf")
+target_compile_definitions(sfml-app PRIVATE FONT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/JetBrainsMono.ttf")

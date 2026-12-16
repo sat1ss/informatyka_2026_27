@@ -21,8 +21,15 @@ int main() {
         while (const std::optional event = window.pollEvent()) {if (event->is<sf::Event::Closed>()) window.close(); }
         const sf::Time dt = deltaClock.restart();
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {ship.setThrottle(1);}
-        else {ship.setThrottle(0);}
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
+            ship.setThrottle(1);
+        } else {ship.setThrottle(0);}
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
+            ship.setSideThrottle(-1);
+        } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
+            ship.setSideThrottle(1);
+        } else { ship.setSideThrottle(0); }
 
         window.clear(sf::Color(20, 20, 30));
         ship.update(dt.asSeconds());

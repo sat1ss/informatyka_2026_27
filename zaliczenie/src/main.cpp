@@ -1,6 +1,7 @@
 #include "Spaceship.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
+#include <SFML/Window/Keyboard.hpp>
 #include <iostream>
 #include <optional>
 #include <SFML/Graphics/Color.hpp>
@@ -10,22 +11,31 @@
 
 
 int main() {
-    sf::RenderWindow window(sf::VideoMode({1200,800}), "Spaceship landing🚀");
+    sf::RenderWindow window(sf::VideoMode({1200,800}), "Moon Landing🚀");
     window.setFramerateLimit(60);
     sf::Clock deltaClock;
+    int iterations = 0;
 
     Spaceship ship;
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {if (event->is<sf::Event::Closed>()) window.close(); }
         const sf::Time dt = deltaClock.restart();
 
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {ship.setThrottle(1);}
+        else {ship.setThrottle(0);}
+
         window.clear(sf::Color(20, 20, 30));
         ship.update(dt.asSeconds());
         ship.draw(window);
         window.display();
 
-        std::cout << "Spaceship position: x= " << ship.getX() << " y= " << ship.getY() << "\n";
-        std::cout << "Spaceship speed: vx= " << ship.getVx() << " vy= " << ship.getVy() << "\n";
+        iterations += 1;
+        if (iterations == 20) {
+            std::cout << "Spaceship position: x= " << ship.getX() << " y= " << ship.getY() << "\n";
+            std::cout << "Spaceship speed: vx= " << ship.getVx() << " vy= " << ship.getVy() << "\n";
+            std::cout << "Spaceship fuel= " << ship.getFuel() << "\n";
+            iterations = 0;
+        }
     }
 
     return 0;

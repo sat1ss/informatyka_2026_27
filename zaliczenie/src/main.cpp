@@ -1,4 +1,5 @@
 #include "Spaceship.h"
+#include "SpaceshipView.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/Window/Keyboard.hpp>
@@ -14,9 +15,12 @@ int main() {
     sf::RenderWindow window(sf::VideoMode({1200,800}), "Moon Landing🚀");
     window.setFramerateLimit(60);
     sf::Clock deltaClock;
+    Spaceship ship;
+    SpaceshipView shipView(ship);
     int iterations = 0;
 
-    Spaceship ship;
+
+
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {if (event->is<sf::Event::Closed>()) window.close(); }
         const sf::Time dt = deltaClock.restart();
@@ -33,7 +37,7 @@ int main() {
 
         window.clear(sf::Color(20, 20, 30));
         ship.update(dt.asSeconds());
-        ship.draw(window);
+        shipView.draw(window, ship);
         window.display();
 
         iterations += 1;

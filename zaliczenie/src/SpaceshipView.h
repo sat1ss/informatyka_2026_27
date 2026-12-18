@@ -1,3 +1,4 @@
+#pragma once
 #include "Spaceship.h"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
@@ -8,10 +9,9 @@ class SpaceshipView {
     static const int PIXELS_PER_METER = 20;
 
     public:
-        SpaceshipView(const Spaceship& ship){
+        SpaceshipView(){
             shape.setSize({50, 100});
             shape.setOrigin({25, 50});
-            shape.setPosition({ship.getX() * PIXELS_PER_METER, ship.getY() * PIXELS_PER_METER});
             shape.setFillColor(sf::Color::Blue);
         }
 

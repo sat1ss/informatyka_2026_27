@@ -17,7 +17,7 @@ class Engine {
             currentFuelConsumption = maxFuelConsumption * std::abs(throttleLoad) * dt;
         }
 
-        float getEnineAccel() const {return engineAccel; }
+        float getEngineAccel() const {return engineAccel; }
         float getFuelConsumption() const {return currentFuelConsumption; }
 };
 
@@ -50,8 +50,8 @@ class Spaceship {
                 sideEngine.updateEngine(0, 0);
             }
 
-            float ay = gravity - mainEngine.getEnineAccel();
-            float ax = WindAx + sideEngine.getEnineAccel();
+            float ay = gravity - mainEngine.getEngineAccel();
+            float ax = WindAx + sideEngine.getEngineAccel();
 
             vx += ax * dt;
             vy += ay * dt;

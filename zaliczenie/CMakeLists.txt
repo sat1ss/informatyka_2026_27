@@ -20,3 +20,8 @@ add_executable(sfml-app
 )
 target_link_libraries(sfml-app PRIVATE SFML::Graphics)
 target_compile_definitions(sfml-app PRIVATE FONT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/JetBrainsMono.ttf")
+
+enable_testing()
+add_executable(lander-tests tests/test_spaceship.cpp)
+target_include_directories(lander-tests PRIVATE src)
+add_test(NAME spaceship COMMAND lander-tests)

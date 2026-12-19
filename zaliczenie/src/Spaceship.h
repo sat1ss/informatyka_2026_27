@@ -25,6 +25,8 @@ class Spaceship {
     float x, y;
     float vx, vy;
     float fuel;
+    float width = 2.5;
+    float height = 5;
     Engine mainEngine;
     Engine sideEngine;
 
@@ -32,8 +34,8 @@ class Spaceship {
     float sideThrottleLoad = 0;
 
     public:
-        Spaceship(float sX = 30, float sY = 2.5, float sFuel = 100) :
-        x(sX), y(sY), vx(0), vy(0), fuel(sFuel), mainEngine(4, 100.f / 30), sideEngine(2, 100.f / 50) { };
+        Spaceship(float sX = 30, float sY = 2.5, float sFuel = 100, float sVx = 0, float sVy = 0) :
+        x(sX), y(sY), vx(sVx), vy(sVy), fuel(sFuel), mainEngine(4, 100.f / 30), sideEngine(2, 100.f / 50) { };
 
 
         void update(float dt, float WindAx = 0) {
@@ -80,5 +82,7 @@ class Spaceship {
         float getY() const {return y;}
         float getVx() const {return vx;}
         float getVy() const {return vy;}
+        float getWidth() const {return width;}
+        float getHeight() const {return height;}
         float getFuel() const {return fuel;}
 };

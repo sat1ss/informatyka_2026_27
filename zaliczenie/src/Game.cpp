@@ -1,9 +1,8 @@
 #include "Game.h"
+#include "Spaceship.h"
+#include "TerrainView.h"
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
-
-Game::Game() {
-}
 
 void Game::update(float dt, int iterations) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
@@ -27,4 +26,5 @@ void Game::update(float dt, int iterations) {
 
 void Game::render(sf::RenderTarget& target) {
     shipView.draw(target, ship);
+    terrainView.draw(target);
 }

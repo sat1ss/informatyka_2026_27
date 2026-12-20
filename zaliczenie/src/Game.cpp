@@ -1,4 +1,6 @@
 #include "Game.h"
+#include "Spaceship.h"
+#include "Terrain.h"
 
 
 void Game::update(float dt, int iterations) {
@@ -29,6 +31,18 @@ bool Game::saveToFile(const std::string& path){
     std::ofstream file(path);
     if(!file) {return false;}
     file << ship.getX() << " " << ship.getY() << " " << ship.getFuel() << " " << ship.getVx() << " " << ship.getVy() << "\n";
+    return true;
+}
+
+bool Game::loadFromFile(const std::string &path){
+    std::ifstream file(path);
+    if(!file) {return false;}
+
+    float x, y, fuel, vx, vy;
+    if (!(file >> x >> y >> fuel >> vx >> vy)) {return false;};
+
+    ship = Spaceship(x, y, fuel, vx, vy);
+    status = shipStatus::Playing;
     return true;
 }
 

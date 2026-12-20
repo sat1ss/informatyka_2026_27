@@ -12,12 +12,13 @@
 #include <SFML/Window/VideoMode.hpp>
 
 
-enum class GameState { Menu, Playing, Load, Instruction, Results, Exiting };
+enum class GameState { Menu, Playing, Instruction, Results, Exiting };
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({1200,800}), "Moon Landing");
     window.setFramerateLimit(60);
     sf::Clock deltaClock;
+    const std::string filePath = "saveFile.txt";
     int iterations = 0;
 
     Game game;
@@ -40,7 +41,13 @@ int main() {
                                 game = Game();
                                 currentState = GameState::Playing;
                                 break;
-                            case 1: currentState = GameState::Load; break;
+                            case 1: if(game.loadFromFile(filePath)){
+                                    currentState = GameState::Playing;
+                                } else {
+                                    std::cout << "Brak poprawnego pliku do załadowania zapisu!\n\n\n";
+                                    currentState = GameState::Menu;
+                                }
+                                break;
                             case 2: currentState = GameState::Instruction; break;
                             case 3: currentState = GameState::Exiting; break;
                         }
@@ -48,8 +55,8 @@ int main() {
                 } else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState != GameState::Exiting) {
                     currentState = GameState::Menu;
                 }
-                else if (keyPressed->scancode == sf::Keyboard::Scancode::Z && currentState == GameState::Playing) {
-                    game.saveToFile("saveFile.txt");
+                else if (keyPressed->scancode == sf::Keyboard::Scancode::Z && currentState == GameState::Playing && !game.isGameOver()) {
+                    game.saveToFile(filePath);
                 }
             }
 

@@ -22,6 +22,7 @@ class Game {
         void update(float dt, int iterations);
         void render(sf::RenderTarget& target);
         bool saveToFile(const std::string& path);
+        bool loadFromFile(const std::string& path);
         bool isGameOver() const { return status != shipStatus::Playing; }
         bool isGameWon() const { return status == shipStatus::Landed; }
 };

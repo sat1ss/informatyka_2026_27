@@ -1,5 +1,7 @@
 #include "Game.h"
 #include "Menu.h"
+#include "Terrain.h"
+#include <SFML/Graphics/Text.hpp>
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/Window/Keyboard.hpp>
@@ -22,8 +24,14 @@ int main() {
     Menu menu(window.getSize().x, window.getSize().y);
     GameState currentState = GameState::Menu;
 
-    sf::Text wyniki(menu.getFont(), L"Funkcjonalosc wynikow bedzie dostepna w nastepnej wersji\n\nESC - powrót do menu", 28);
-    wyniki.setPosition({200.f, 230.f});
+    sf::Text win(menu.getFont(), L"Gratulacje, udało ci się wylądować:)!\n\nESC - powrót do menu", 28);
+    win.setPosition({600.f, 230.f});
+    const sf::FloatRect bW = win.getLocalBounds();
+    win.setOrigin({bW.position.x + bW.size.x / 2.f, 20.f});
+    sf::Text lose(menu.getFont(), L"Niestety nie tym razem:(\n\nESC - powrót do menu", 28);
+    const sf::FloatRect bL = win.getLocalBounds();
+    lose.setPosition({700.f, 230.f});
+    lose.setOrigin({bL.position.x + bL.size.x / 2.f, 20.f});
 
 
     while (window.isOpen()) {
@@ -54,7 +62,7 @@ int main() {
                 else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape
                          && currentState != GameState::Exiting)
                 {
-                    currentState = GameState::Menu; // wyjście z gry lub z wyników
+                    currentState = GameState::Menu;
                 }
             }
         }
@@ -70,10 +78,15 @@ int main() {
         } else if (currentState == GameState::Playing) {
             game.update(dt.asSeconds(), iterations);
             game.render(window);
+            if (game.isGameWon()) {
+                window.draw(win);
+            } else if (game.isGameOver()) {
+                window.draw(lose);
+            }
         } else if (currentState == GameState::Exiting) {
             window.close();
         } else if (currentState == GameState::Instruction){
-//
+
         }
         window.display();
 

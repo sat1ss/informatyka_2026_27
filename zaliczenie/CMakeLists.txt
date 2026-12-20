@@ -25,3 +25,7 @@ enable_testing()
 add_executable(lander-tests tests/test_spaceship.cpp)
 target_include_directories(lander-tests PRIVATE src)
 add_test(NAME spaceship COMMAND lander-tests)
+
+add_executable(terrain-tests tests/test_terrain.cpp)
+target_include_directories(terrain-tests PRIVATE src)
+add_test(NAME terrain COMMAND terrain-tests)

@@ -1,10 +1,14 @@
 #include "Game.h"
 #include "Spaceship.h"
+#include "Terrain.h"
 #include "TerrainView.h"
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
 
 void Game::update(float dt, int iterations) {
+    if (status != shipStatus::Playing) {
+        return;
+    }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
         ship.setThrottle(1);
     } else {ship.setThrottle(0);}
@@ -15,12 +19,15 @@ void Game::update(float dt, int iterations) {
     } else { ship.setSideThrottle(0); }
 
     ship.update(dt);
+    status = terrain.isShipLanded(ship);
+    if (status == shipStatus::Crashed) {
+        return;
+    }
 
     if (iterations == 20) {
         std::cout << "Spaceship position: x= " << ship.getX() << " y= " << ship.getY() << "\n";
         std::cout << "Spaceship speed: vx= " << ship.getVx() << " vy= " << ship.getVy() << "\n";
         std::cout << "Spaceship fuel= " << ship.getFuel() << "\n";
-        iterations = 0;
     }
 }
 

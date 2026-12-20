@@ -1,5 +1,5 @@
 #pragma once
-#include <cstdlib>
+#include <cmath>
 #include "Spaceship.h"
 
 enum class shipStatus { Playing, Landed, Crashed};

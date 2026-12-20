@@ -1,5 +1,5 @@
 #pragma once
-#include <cstdlib>
+#include <cmath>
 
 class Engine {
     float maxAcceleration;

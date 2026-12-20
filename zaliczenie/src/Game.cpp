@@ -6,9 +6,7 @@
 #include <iostream>
 
 void Game::update(float dt, int iterations) {
-    if (status != shipStatus::Playing) {
-        return;
-    }
+    if (status != shipStatus::Playing) { return; }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
         ship.setThrottle(1);
     } else {ship.setThrottle(0);}
@@ -17,6 +15,9 @@ void Game::update(float dt, int iterations) {
     } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
         ship.setSideThrottle(1);
     } else { ship.setSideThrottle(0); }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z)) {
+        //
+    }
 
     ship.update(dt);
     status = terrain.isShipLanded(ship);

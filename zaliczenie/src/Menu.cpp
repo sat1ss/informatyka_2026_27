@@ -2,7 +2,7 @@
 
 Menu::Menu(float width, float height)
 : m_font(FONT_PATH) {
-    const std::vector<sf::String> captions = {L"Nowa gra", L"Wczytaj grę", L"Przypisane klawisze", L"Wyjście"};
+    const std::vector<sf::String> captions = {L"Nowa gra", L"Wczytaj grę", L"Instrukcja", L"Wyjście"};
 
     for (std::size_t i = 0; i < captions.size(); i++) {
         sf::Text text(m_font, captions[i], 40);

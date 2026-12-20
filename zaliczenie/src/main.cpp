@@ -1,30 +1,33 @@
 #include "Game.h"
 #include "Menu.h"
 #include "Messages.h"
+#include "HUD.h"
+#include <optional>
+#include <iostream>
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/Window/Keyboard.hpp>
-#include <optional>
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/VideoMode.hpp>
 
 
-enum class GameState { Menu, Playing, Instruction, Results, Exiting };
+enum class GameState { Menu, Playing, Instruction, Exiting };
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({1200,800}), "Moon Landing");
     window.setFramerateLimit(60);
     sf::Clock deltaClock;
     const std::string filePath = "saveFile.txt";
-    int iterations = 0;
 
     Game game;
     Menu menu(window.getSize().x, window.getSize().y);
+    Messages messages(menu.getFont());
+    HUD hud(menu.getFont());
     GameState currentState = GameState::Menu;
-    Messages comunicats(menu.getFont());
+
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent())
@@ -71,22 +74,20 @@ int main() {
         if (currentState == GameState::Menu) {
             menu.draw(window);
         } else if (currentState == GameState::Playing) {
-            game.update(dt.asSeconds(), iterations);
+            game.update(dt.asSeconds());
             game.render(window);
+            hud.draw(window, game.getShip());
             if (game.isGameWon()) {
-                window.draw(comunicats.getWin());
+                window.draw(messages.getWin());
             } else if (game.isGameOver()) {
-                window.draw(comunicats.getLose());
+                window.draw(messages.getLose());
             }
         } else if (currentState == GameState::Exiting) {
             window.close();
         } else if (currentState == GameState::Instruction){
-            window.draw(comunicats.getTutorial());
+            window.draw(messages.getTutorial());
         }
         window.display();
-
-        if (iterations == 20) { iterations = 0; }
-        iterations += 1;
     }
 
     return 0;

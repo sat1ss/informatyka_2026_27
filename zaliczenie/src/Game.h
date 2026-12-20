@@ -5,8 +5,8 @@
 #include "TerrainView.h"
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Window/Keyboard.hpp>
-#include <iostream>
-#include <fstream>
+#include <string>
+
 
 class Game {
     Spaceship ship;
@@ -19,10 +19,11 @@ class Game {
         Game() : shipView(ship), terrainView(terrain){
             status = shipStatus::Playing;
         };
-        void update(float dt, int iterations);
+        void update(float dt);
         void render(sf::RenderTarget& target);
         bool saveToFile(const std::string& path);
         bool loadFromFile(const std::string& path);
         bool isGameOver() const { return status != shipStatus::Playing; }
         bool isGameWon() const { return status == shipStatus::Landed; }
+        const Spaceship& getShip() const { return ship; }
 };

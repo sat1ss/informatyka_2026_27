@@ -1,9 +1,5 @@
 #include "Game.h"
-#include "Spaceship.h"
-#include "Terrain.h"
-#include "TerrainView.h"
-#include <SFML/Window/Keyboard.hpp>
-#include <iostream>
+
 
 void Game::update(float dt, int iterations) {
     if (status != shipStatus::Playing) { return; }
@@ -15,9 +11,6 @@ void Game::update(float dt, int iterations) {
     } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
         ship.setSideThrottle(1);
     } else { ship.setSideThrottle(0); }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z)) {
-        //
-    }
 
     ship.update(dt);
     status = terrain.isShipLanded(ship);
@@ -30,6 +23,13 @@ void Game::update(float dt, int iterations) {
         std::cout << "Spaceship speed: vx= " << ship.getVx() << " vy= " << ship.getVy() << "\n";
         std::cout << "Spaceship fuel= " << ship.getFuel() << "\n";
     }
+}
+
+bool Game::saveToFile(const std::string& path){
+    std::ofstream file(path);
+    if(!file) {return false;}
+    file << ship.getX() << " " << ship.getY() << " " << ship.getFuel() << " " << ship.getVx() << " " << ship.getVy() << "\n";
+    return true;
 }
 
 void Game::render(sf::RenderTarget& target) {

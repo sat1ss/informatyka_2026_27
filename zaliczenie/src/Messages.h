@@ -1,13 +1,13 @@
 #pragma once
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Text.hpp>
-class Messeges {
+class Messages {
     sf::Text win;
     sf::Text lose;
     sf::Text tutorial;
 
     public:
-        Messeges(const sf::Font& font):
+        Messages(const sf::Font& font):
         win(font, L"Gratulacje, udało ci się wylądować:)!\n\nESC - powrót do menu", 28),
         lose(font, L"Niestety nie tym razem:(\n\nESC - powrót do menu", 28),
         tutorial(font,

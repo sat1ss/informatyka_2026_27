@@ -4,6 +4,9 @@
 #include "Terrain.h"
 #include "TerrainView.h"
 #include <SFML/Graphics/RenderTarget.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <iostream>
+#include <fstream>
 
 class Game {
     Spaceship ship;
@@ -18,6 +21,7 @@ class Game {
         };
         void update(float dt, int iterations);
         void render(sf::RenderTarget& target);
+        bool saveToFile(const std::string& path);
         bool isGameOver() const { return status != shipStatus::Playing; }
         bool isGameWon() const { return status == shipStatus::Landed; }
 };

@@ -1,6 +1,6 @@
 #include "Game.h"
 #include "Menu.h"
-#include "Comunicats.h"
+#include "Messages.h"
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
@@ -23,23 +23,19 @@ int main() {
     Game game;
     Menu menu(window.getSize().x, window.getSize().y);
     GameState currentState = GameState::Menu;
-    Messeges comunicats(menu.getFont());
+    Messages comunicats(menu.getFont());
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>()) { currentState = GameState::Exiting; }
-            else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
-            {
-                if (currentState == GameState::Menu)
-                {
+            else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                if (currentState == GameState::Menu) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Up) { menu.moveUp(); }
                     else if (keyPressed->scancode == sf::Keyboard::Scancode::Down) { menu.moveDown(); }
                     else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) { currentState = GameState::Exiting; }
-                    else if (keyPressed->scancode == sf::Keyboard::Scancode::Enter)
-                    {
-                        switch (menu.getSelectedItem())
-                        {
+                    else if (keyPressed->scancode == sf::Keyboard::Scancode::Enter) {
+                        switch (menu.getSelectedItem()) {
                             case 0:
                                 game = Game();
                                 currentState = GameState::Playing;
@@ -49,13 +45,14 @@ int main() {
                             case 3: currentState = GameState::Exiting; break;
                         }
                     }
-                }
-                else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape
-                         && currentState != GameState::Exiting)
-                {
+                } else if (keyPressed->scancode == sf::Keyboard::Scancode::Escape && currentState != GameState::Exiting) {
                     currentState = GameState::Menu;
                 }
+                else if (keyPressed->scancode == sf::Keyboard::Scancode::Z && currentState == GameState::Playing) {
+                    game.saveToFile("saveFile.txt");
+                }
             }
+
         }
 
 

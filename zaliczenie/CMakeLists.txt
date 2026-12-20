@@ -17,9 +17,12 @@ FetchContent_MakeAvailable(SFML)
 add_executable(sfml-app
     src/main.cpp
     src/Game.cpp
+    src/Menu.cpp
 )
+
 target_link_libraries(sfml-app PRIVATE SFML::Graphics)
 target_compile_definitions(sfml-app PRIVATE FONT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/JetBrainsMono.ttf")
+
 
 enable_testing()
 add_executable(lander-tests tests/test_spaceship.cpp)

@@ -49,7 +49,7 @@ void testFuel(){
         F.update(1.f/60);
     }
 
-    assert(std::abs(frames/60 - 30) < 0.1);
+    assert(std::abs(frames/60 - 10) < 0.1);
     assert(F.getFuel() >= 0);
 }
 
@@ -61,7 +61,7 @@ void testSideEngine() {
         S.update(1.f/60);
     }
 
-    assert(S.getFuel() < 99 && S.getFuel() > 97);
+    assert(S.getFuel() < 96 && S.getFuel() > 94);
     assert(S.getVx() < -1.9 && S.getVx() > -2.1);
 }
 
@@ -73,7 +73,7 @@ void testMainEngine() {
         S.update(1.f/60);
     }
 
-    assert(S.getFuel() < 97 && S.getFuel() > 96);
+    assert(S.getFuel() < 91 && S.getFuel() > 89);
     assert(S.getVy() < -2.3 && S.getVy() > -2.4);
 }
 

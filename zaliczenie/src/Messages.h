@@ -18,7 +18,6 @@ class Messages {
         L"A / strzałka w lewo       lot w lewo\n"
         L"D / strzałka w prawo      lot w prawo\n"
         L"Z                         zapis stanu gry do pliku\n"
-        L"P                         przełącznik sterownika PID\n"
         L"Esc                       powrót do menu\n\n"
         L"UDANE LĄDOWANIE\n"
         L"prędkość pionowa          poniżej 2 m/s\n"

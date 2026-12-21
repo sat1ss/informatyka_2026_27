@@ -23,7 +23,7 @@ class Messages {
         L"UDANE LĄDOWANIE\n"
         L"prędkość pionowa          poniżej 2 m/s\n"
         L"prędkość pozioma          poniżej 1 m/s\n"
-        L"statek w całości nad platformą\n\n"
+        L"balon w całości nad platformą\n\n"
         L"ESC - powrót do menu" ,28)
         {
             win.setPosition({600.f, 230.f});

@@ -1,8 +1,8 @@
 #pragma once
 #include <cmath>
-#include "Spaceship.h"
+#include "Balloon.h"
 
-enum class shipStatus { Playing, Landed, Crashed};
+enum class balloonStatus { Playing, Landed, Crashed};
 
 class Terrain {
     float width, height;
@@ -19,21 +19,21 @@ class Terrain {
         }
 
 
-        shipStatus isShipLanded(const Spaceship& ship) const {
+        balloonStatus isBalloonLanded(const Balloon& balloon) const {
             float leftCorner = xPosition - width/2;
             float rightCorner = xPosition + width/2;
-            float shipLeftCorner = ship.getX() - ship.getWidth()/2;
-            float shipRightCorner = ship.getX() + ship.getWidth()/2;
-            float shipBottom = ship.getY() + ship.getHeight()/2;
+            float balloonLeftCorner = balloon.getX() - balloon.getWidth()/2;
+            float balloonRightCorner = balloon.getX() + balloon.getWidth()/2;
+            float balloonBottom = balloon.getY() + balloon.getHeight()/2;
 
-            if (shipBottom >= groundLevel) {
-                if ((std::abs(ship.getVx()) < 1.f && std::abs(ship.getVy()) < 2.f)
-                    && (leftCorner <= shipLeftCorner && rightCorner >= shipRightCorner)) {
-                    return shipStatus::Landed;
+            if (balloonBottom >= groundLevel) {
+                if ((std::abs(balloon.getVx()) < 1.f && std::abs(balloon.getVy()) < 2.f)
+                    && (leftCorner <= balloonLeftCorner && rightCorner >= balloonRightCorner)) {
+                    return balloonStatus::Landed;
                 }
-                return shipStatus::Crashed;
+                return balloonStatus::Crashed;
             }
-            return shipStatus::Playing;
+            return balloonStatus::Playing;
         }
 
         float getWidth() const { return width; }

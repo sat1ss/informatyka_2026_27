@@ -21,7 +21,7 @@ class TerrainView {
             grass.setPosition({terrain.getXPosition() * pixelsPerMeter, terrain.getYPosition() * pixelsPerMeter});
 
             platform.setFillColor(sf::Color::Cyan);
-            platform.setOutlineThickness(5);
+            platform.setOutlineThickness(-5);
             platform.setOutlineColor(sf::Color::Black);
             grass.setFillColor(sf::Color::Green);
         }

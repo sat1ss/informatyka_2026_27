@@ -21,7 +21,7 @@ class Engine {
         float getFuelConsumption() const {return currentFuelConsumption; }
 };
 
-class Spaceship {
+class Balloon {
     float x, y;
     float vx, vy;
     float fuel;
@@ -34,7 +34,7 @@ class Spaceship {
     float sideThrottleLoad = 0;
 
     public:
-        Spaceship(float sX = 30, float sY = 2.5, float sFuel = 100, float sVx = 0, float sVy = 0) :
+        Balloon(float sX = 30, float sY = 2.5, float sFuel = 100, float sVx = 0, float sVy = 0) :
         x(sX), y(sY), vx(sVx), vy(sVy), fuel(sFuel), mainEngine(4, 100.f / 30), sideEngine(2, 100.f / 50) { };
 
 

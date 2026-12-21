@@ -1,11 +1,11 @@
-#include "../src/Spaceship.h"
+#include "../src/Balloon.h"
 #include <cassert>
 #include <cmath>
 #include <iostream>
 
 
 void testFreeFall() {
-    Spaceship G;
+    Balloon G;
     for(int i = 0; i<60; i++) {
         G.update(1.f/60);
     }
@@ -13,7 +13,7 @@ void testFreeFall() {
 }
 
 void testThrottleWithoutFuel() {
-    Spaceship F(30, 2.5, 3);
+    Balloon F(30, 2.5, 3);
     float firstSpeed;
     float secondSpeed;
     int frames = 0;
@@ -35,7 +35,7 @@ void testThrottleWithoutFuel() {
 }
 
 void testFuel(){
-    Spaceship F;
+    Balloon F;
     float frames = 0;
 
     while (F.getFuel() > 0 && frames <= 10000) {
@@ -54,7 +54,7 @@ void testFuel(){
 }
 
 void testSideEngine() {
-    Spaceship S;
+    Balloon S;
 
     for(int i = 0; i<60; i++) {
         S.setSideThrottle(-1);
@@ -66,7 +66,7 @@ void testSideEngine() {
 }
 
 void testMainEngine() {
-    Spaceship S;
+    Balloon S;
 
     for(int i = 0; i<60; i++) {
         S.setThrottle(1);
@@ -78,10 +78,10 @@ void testMainEngine() {
 }
 
 void testThrottleLimiter() {
-    Spaceship F;
-    Spaceship S;
-    Spaceship Z;
-    Spaceship N;
+    Balloon F;
+    Balloon S;
+    Balloon Z;
+    Balloon N;
 
     for(int i = 0; i<60; i++) {
         S.setThrottle(1);
@@ -110,7 +110,7 @@ void testThrottleLimiter() {
 }
 
 void testPosition() {
-    Spaceship S(30, 10, 100, 2, 0);
+    Balloon S(30, 10, 100, 2, 0);
     for(int i = 0; i<60; i++) {
         S.update(1.f/60);
     }
@@ -128,5 +128,5 @@ int main() {
     testThrottleLimiter();
     testPosition();
 
-    std::cout << "All spaceship tests finished\n";
+    std::cout << "All balloon tests finished\n";
 }

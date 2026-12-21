@@ -25,9 +25,9 @@ target_compile_definitions(sfml-app PRIVATE FONT_PATH="${CMAKE_CURRENT_SOURCE_DI
 
 
 enable_testing()
-add_executable(lander-tests tests/test_spaceship.cpp)
-target_include_directories(lander-tests PRIVATE src)
-add_test(NAME spaceship COMMAND lander-tests)
+add_executable(balloon-tests tests/test_balloon.cpp)
+target_include_directories(balloon-tests PRIVATE src)
+add_test(NAME balloon COMMAND balloon-tests)
 
 add_executable(terrain-tests tests/test_terrain.cpp)
 target_include_directories(terrain-tests PRIVATE src)

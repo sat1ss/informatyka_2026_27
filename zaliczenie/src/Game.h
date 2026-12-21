@@ -1,6 +1,6 @@
 #pragma once
-#include "Spaceship.h"
-#include "SpaceshipView.h"
+#include "Balloon.h"
+#include "BalloonView.h"
 #include "Terrain.h"
 #include "TerrainView.h"
 #include <SFML/Graphics/RenderTarget.hpp>
@@ -9,21 +9,22 @@
 
 
 class Game {
-    Spaceship ship;
-    SpaceshipView shipView;
+    Balloon balloon;
+    BalloonView balloonView;
     Terrain terrain;
     TerrainView terrainView;
-    shipStatus status;
+    balloonStatus status;
 
     public:
-        Game() : shipView(ship), terrainView(terrain){
-            status = shipStatus::Playing;
+        Game() : balloonView(balloon), terrainView(terrain){
+            status = balloonStatus::Playing;
         };
         void update(float dt);
         void render(sf::RenderTarget& target);
         bool saveToFile(const std::string& path);
         bool loadFromFile(const std::string& path);
-        bool isGameOver() const { return status != shipStatus::Playing; }
-        bool isGameWon() const { return status == shipStatus::Landed; }
-        const Spaceship& getShip() const { return ship; }
+        bool isGameOver() const { return status != balloonStatus::Playing; }
+        bool isGameWon() const { return status == balloonStatus::Landed; }
+        const Balloon& getBalloon() const { return balloon; }
+        const Terrain& getTerrain() const { return terrain; }
 };

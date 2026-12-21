@@ -1,23 +1,22 @@
 #include "Game.h"
-#include "Spaceship.h"
+#include "Balloon.h"
 #include "Terrain.h"
-#include <iostream>
 #include <fstream>
 
 void Game::update(float dt) {
-    if (status != shipStatus::Playing) { return; }
+    if (status != balloonStatus::Playing) { return; }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
-        ship.setThrottle(1);
-    } else {ship.setThrottle(0);}
+        balloon.setThrottle(1);
+    } else {balloon.setThrottle(0);}
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
-        ship.setSideThrottle(-1);
+        balloon.setSideThrottle(-1);
     } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
-        ship.setSideThrottle(1);
-    } else { ship.setSideThrottle(0); }
+        balloon.setSideThrottle(1);
+    } else { balloon.setSideThrottle(0); }
 
-    ship.update(dt);
-    status = terrain.isShipLanded(ship);
-    if (status == shipStatus::Crashed) {
+    balloon.update(dt);
+    status = terrain.isBalloonLanded(balloon);
+    if (status == balloonStatus::Crashed) {
         return;
     }
 }
@@ -25,7 +24,7 @@ void Game::update(float dt) {
 bool Game::saveToFile(const std::string& path){
     std::ofstream file(path);
     if(!file) {return false;}
-    file << ship.getX() << " " << ship.getY() << " " << ship.getFuel() << " " << ship.getVx() << " " << ship.getVy() << "\n";
+    file << balloon.getX() << " " << balloon.getY() << " " << balloon.getFuel() << " " << balloon.getVx() << " " << balloon.getVy() << "\n";
     return true;
 }
 
@@ -36,12 +35,12 @@ bool Game::loadFromFile(const std::string &path){
     float x, y, fuel, vx, vy;
     if (!(file >> x >> y >> fuel >> vx >> vy)) {return false;};
 
-    ship = Spaceship(x, y, fuel, vx, vy);
-    status = shipStatus::Playing;
+    balloon = Balloon(x, y, fuel, vx, vy);
+    status = balloonStatus::Playing;
     return true;
 }
 
 void Game::render(sf::RenderTarget& target) {
-    shipView.draw(target, ship);
+    balloonView.draw(target, balloon);
     terrainView.draw(target);
 }

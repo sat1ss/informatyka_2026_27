@@ -1,8 +1,11 @@
 #pragma once
-#include "Spaceship.h"
+#include "Balloon.h"
+#include "Terrain.h"
+
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Graphics/Text.hpp>
+#include <cstdlib>
 #include <ios>
 #include <sstream>
 #include <iomanip>
@@ -10,32 +13,42 @@
 class HUD {
     sf::Text textVx;
     sf::Text textVy;
+    sf::Text textX;
+    sf::Text textY;
     sf::Text textFuel;
-//    sf::Text textX;
-//    sf::Text textY;
 
     public:
-        HUD(const sf::Font& font): textVx(font, L"0",24), textVy(font, L"0", 24), textFuel(font, L"0", 24){
-            textVx.setPosition({1000.f, 700.f});
-            textVy.setPosition({0.f, 700.f});
-            textFuel.setPosition({0.f, 670.f});
+        HUD(const sf::Font& font): textVx(font, "0",24), textVy(font, "0", 24),
+        textX(font, "0", 24), textY(font, "0", 24), textFuel(font, "0", 24){
+            textVx.setPosition({1000.f, 0.f});
+            textVy.setPosition({0.f, 0.f});
+            textX.setPosition({1000.f, 30.f});
+            textY.setPosition({0.f, 30.f});
+            textFuel.setPosition({500.f, 0.f});
         }
 
-        void update(const Spaceship& ship){
-            std::ostringstream helpVx, helpVy, helpFuel;
-            helpVx << std::fixed << std::setprecision(1) << "vx: " << ship.getVx() << " m/s";
-            helpVy << std::fixed << std::setprecision(1) << "vy: " << ship.getVy() << " m/s";
-            helpFuel << std::fixed << std::setprecision(1) << "paliwo: " << ship.getFuel() << " %";
+        void update(const Balloon& balloon, const Terrain& terrain){
+            std::ostringstream helpVx, helpVy, helpFuel, helpX, helpY;
+            float overGroundHight = std::max(0.f ,terrain.getWorldHeight() - balloon.getY() - balloon.getHeight()/2.f - terrain.getHeight());
+            helpVx << std::fixed << std::setprecision(1) << "vx: " << balloon.getVx() << " m/s";
+            helpVy << std::fixed << std::setprecision(1) << "vy: " << balloon.getVy() << " m/s";
+            helpX << std::fixed << std::setprecision(1) << "x: " << balloon.getX() - 30 << " m";
+            helpY << std::fixed << std::setprecision(1) << "y: " << overGroundHight << " m";
+            helpFuel << std::fixed << std::setprecision(1) << "paliwo: " << balloon.getFuel() << " %";
 
             textVx.setString(helpVx.str());
             textVy.setString(helpVy.str());
+            textX.setString(helpX.str());
+            textY.setString(helpY.str());
             textFuel.setString(helpFuel.str());
         }
 
-        void draw(sf::RenderTarget& target, const Spaceship& ship) {
-            update(ship);
+        void draw(sf::RenderTarget& target, const Balloon& balloon, const Terrain& terrain) {
+            update(balloon, terrain);
             target.draw(textVx);
             target.draw(textVy);
+            target.draw(textX);
+            target.draw(textY);
             target.draw(textFuel);
         }
 };

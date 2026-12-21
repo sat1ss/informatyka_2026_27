@@ -14,7 +14,8 @@ void Game::update(float dt) {
         balloon.setSideThrottle(1);
     } else { balloon.setSideThrottle(0); }
 
-    balloon.update(dt);
+    wind.update(dt);
+    balloon.update(dt, wind.getAccel());
     status = terrain.isBalloonLanded(balloon);
     if (status == balloonStatus::Crashed) {
         return;

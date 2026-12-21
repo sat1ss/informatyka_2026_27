@@ -56,7 +56,7 @@ class Window {
                 menu.draw(window);
             } else if (currentState == GameState::Playing) {
                 game.render(window);
-                hud.draw(window, game.getBalloon(), game.getTerrain());
+                hud.draw(window, game.getBalloon(), game.getTerrain(), game.getWind());
                 if (game.isGameWon()) {
                     window.draw(messages.getWin());
                 } else if (game.isGameOver()) {

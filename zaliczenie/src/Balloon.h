@@ -35,7 +35,7 @@ class Balloon {
 
     public:
         Balloon(float sX = 30, float sY = 2.5, float sFuel = 100, float sVx = 0, float sVy = 0) :
-        x(sX), y(sY), vx(sVx), vy(sVy), fuel(sFuel), mainEngine(4, 100.f / 30), sideEngine(2, 100.f / 50) { };
+        x(sX), y(sY), vx(sVx), vy(sVy), fuel(sFuel), mainEngine(4, 100.f / 10), sideEngine(2, 100.f / 20) { };
 
 
         void update(float dt, float WindAx = 0) {

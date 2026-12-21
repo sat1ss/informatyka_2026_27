@@ -27,6 +27,7 @@ Menu składa się z 4 opcji:
 | A / strzałka w lewo | lot w lewo |
 | D / strzałka w prawo | lot w prawo |
 | Z | zapis stanu gry do pliku |
+| P | przełącznik sterownika PID |
 | Esc | powrót do menu |
 
 ## Kompilacja i uruchomienie

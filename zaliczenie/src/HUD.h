@@ -2,6 +2,7 @@
 #include "Balloon.h"
 #include "Terrain.h"
 
+#include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Graphics/Text.hpp>
@@ -41,6 +42,19 @@ class HUD {
             textX.setString(helpX.str());
             textY.setString(helpY.str());
             textFuel.setString(helpFuel.str());
+
+            if(std::abs(balloon.getVx()) >= 1) {
+                textVx.setFillColor(sf::Color::Red);
+            } else {
+                textVx.setFillColor(sf::Color::Green);
+            }
+
+            if(balloon.getVy() >= 2) {
+                textVy.setFillColor(sf::Color::Red);
+            } else {
+                textVy.setFillColor(sf::Color::Green);
+            }
+
         }
 
         void draw(sf::RenderTarget& target, const Balloon& balloon, const Terrain& terrain) {

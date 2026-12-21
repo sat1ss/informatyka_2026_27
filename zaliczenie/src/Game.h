@@ -4,9 +4,12 @@
 #include "Terrain.h"
 #include "TerrainView.h"
 #include "Wind.h"
+#include "WindStreakView.h"
+#include "WindStreak.h"
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <string>
+#include <vector>
 
 
 class Game {
@@ -16,6 +19,9 @@ class Game {
     TerrainView terrainView;
     balloonStatus status;
     Wind wind;
+    std::vector<WindStreak> streaks;
+    WindStreakView streakView;
+    float streakTimer = 0;
 
     public:
         Game() : balloonView(balloon), terrainView(terrain){

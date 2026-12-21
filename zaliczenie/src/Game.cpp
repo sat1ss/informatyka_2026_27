@@ -1,6 +1,10 @@
 #include "Game.h"
 #include "Balloon.h"
 #include "Terrain.h"
+#include "Wind.h"
+#include "WindStreak.h"
+#include <algorithm>
+#include <cstdlib>
 #include <fstream>
 
 void Game::update(float dt) {
@@ -15,6 +19,17 @@ void Game::update(float dt) {
     } else { balloon.setSideThrottle(0); }
 
     wind.update(dt);
+    streakTimer -= dt;
+    if (streakTimer <= 0) {
+        streakTimer = 0.1;
+        streaks.emplace_back(std::rand() %60, std::rand() % 36);
+    }
+    for (WindStreak& s: streaks) {
+        s.update(dt, wind.getAccel());
+    }
+    streaks.erase(std::remove_if(streaks.begin(), streaks.end(),
+        [](const WindStreak& s) { return s.isDead(); }), streaks.end());
+
     balloon.update(dt, wind.getAccel());
     status = terrain.isBalloonLanded(balloon);
     if (status == balloonStatus::Crashed) {
@@ -38,10 +53,14 @@ bool Game::loadFromFile(const std::string &path){
 
     balloon = Balloon(x, y, fuel, vx, vy);
     status = balloonStatus::Playing;
+    streaks.clear();
     return true;
 }
 
 void Game::render(sf::RenderTarget& target) {
+    for (const WindStreak& s: streaks) {
+        streakView.draw(target, s, wind.getAccel());
+    }
     balloonView.draw(target, balloon);
     terrainView.draw(target);
 }

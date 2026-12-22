@@ -1,8 +1,6 @@
 #Informatyka_2026_27
 
-Jako projekt zaliczeniowy wykonam symualcje lądowania statkiem kosmicznym na platformie. Gracz steruje ręczenie za pomocą klawiszy strzałek, lub "wsad".
-
-Projekt zostanie napisany przeze mnie, bez użycia gotowych części kodu z modeli AI. Sztuczna inteligencja pomoże mi jedynie w zaplanowaniu struktury programu.
+Projekt zaliczeniowy w c++ znajduję się w tym repozytorium w folderze zaliczenie. Znajduje się tam również odpowiednia dokumentacja.
 
 Autor: Kamil Swancar
 Laboratorium Informatyki 2026/27, sem.3

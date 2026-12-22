@@ -7,6 +7,9 @@ class Wind {
     float timeLeft = 0;
 
     public:
+        Wind(float sA = 0): accel(sA){
+
+        }
         void update(float dt) {
             timeLeft -= dt;
             if (timeLeft <= 0) {

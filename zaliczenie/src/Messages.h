@@ -12,7 +12,8 @@ class Messages {
         lose(font, L"Niestety nie tym razem:(\n\nESC - powrót do menu", 28),
         tutorial(font,
         L"CEL\n"
-        L"Wyląduj miękko na niebieskiej platformie, zanim skończy się paliwo.\n\n"
+        L"Wyląduj miękko na niebieskiej platformie, zanim skończy się paliwo.\n"
+        L"Uważaj na wiatr, który w tę porę roku bywa zmienny! \n\n"
         L"STEROWANIE\n"
         L"W / strzałka w górę       silnik główny\n"
         L"A / strzałka w lewo       lot w lewo\n"

@@ -31,6 +31,7 @@ void Game::update(float dt) {
         [](const WindStreak& s) { return s.isDead(); }), streaks.end());
 
     balloon.update(dt, wind.getAccel());
+    balloon.keepInside(terrain.getWorldWidth());
     status = terrain.isBalloonLanded(balloon);
     if (status == balloonStatus::Crashed) {
         return;
@@ -40,7 +41,8 @@ void Game::update(float dt) {
 bool Game::saveToFile(const std::string& path){
     std::ofstream file(path);
     if(!file) {return false;}
-    file << balloon.getX() << " " << balloon.getY() << " " << balloon.getFuel() << " " << balloon.getVx() << " " << balloon.getVy() << "\n";
+    file << balloon.getX() << " " << balloon.getY() << " " << balloon.getFuel() << " "
+        << balloon.getVx() << " " << balloon.getVy() << " " << wind.getAccel() << "\n";
     return true;
 }
 
@@ -48,10 +50,26 @@ bool Game::loadFromFile(const std::string &path){
     std::ifstream file(path);
     if(!file) {return false;}
 
-    float x, y, fuel, vx, vy;
-    if (!(file >> x >> y >> fuel >> vx >> vy)) {return false;};
+    float x, y, fuel, vx, vy, windAccel;
+    if (!(file >> x >> y >> fuel >> vx >> vy >> windAccel)) {return false;};
+
+    if (x > 60) {
+        x = 60;
+    } else if (x < 0) { x = 0;}
+    if (y > 34.5) {
+        y = 34.5;
+    } else if (y < 0) { y = 0;}
+    if (fuel > 100) {
+        fuel = 100;
+    } else if (fuel < 0) {
+        fuel = 0;
+    }
+    if (windAccel > 1) {
+        windAccel = 1;
+    } else if (windAccel < -1) { windAccel = -1; }
 
     balloon = Balloon(x, y, fuel, vx, vy);
+    wind = Wind(windAccel);
     status = balloonStatus::Playing;
     streaks.clear();
     return true;

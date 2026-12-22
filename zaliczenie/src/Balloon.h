@@ -77,6 +77,20 @@ class Balloon {
             } else { sideThrottleLoad = stl; }
         }
 
+        void keepInside(float worldWidth){
+            if (x > worldWidth - width/2) {
+                x = worldWidth - width/2;
+                vx = 0;
+            } else if (x < width/2) {
+                x = width/2;
+                vx = 0;
+            }
+            if (y < height/2) {
+                 y = height/2;
+                 vy = 0;
+            }
+        }
+
 
         float getX() const {return x;}
         float getY() const {return y;}
